@@ -103,7 +103,7 @@ nav.site a:hover { color: var(--gold-hi); }
   border: 6px solid var(--gold); box-shadow: 0 0 0 3px #000, 0 0 60px rgba(227,176,75,.35);
   max-width: 440px; margin: 0 auto; width: 100%;
 }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 15%; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 
 /* sections */
 section { padding: 80px 0; }
@@ -177,7 +177,23 @@ nav.site a.btn-gold { color: #1a1205; }
 .contact-panel p { color: var(--muted); margin: 0 0 22px; }
 .btn-big { min-height: 58px; font-size: 1.15rem; width: 100%; }
 .payline { color: var(--muted); font-size: .92rem; margin: 0; }
-.payto .num.email { font-family: "Source Sans 3", sans-serif; font-size: 1.05rem; word-break: break-all; }
+/* Zelle email: always one line. The font shrinks with the box (container units,
+   vw fallback) and the Copy button drops below when there isn't room beside it. */
+.payto { flex-wrap: wrap; container-type: inline-size; }
+.payto > div { min-width: 0; }
+.payto .btn { min-height: 44px; }
+.payto .num.email {
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-size: clamp(0.7rem, 3.9vw, 1.05rem);
+  font-size: min(1.05rem, 5.6cqi);
+}
+@media (max-width: 400px) {
+  .pay { padding: 22px 18px; }
+  .payto { padding: 12px 10px; }
+}
 
 /* barber pole down the left edge */
 body::before {
